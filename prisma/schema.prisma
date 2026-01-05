@@ -19,7 +19,7 @@ model User{
   password String
   name String?
   createdAt DateTime @default (now())
-  userAvatar String?
+  userAvatar String? 
     favorites Favorite[]
 }
 
