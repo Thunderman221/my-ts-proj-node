@@ -3,23 +3,28 @@ import {
   getProfile,
   updateProfile,
   deleteProfile,
+  changePassword,
 } from "../controllers/profileController";
 import { authMiddleware } from "../middleware/authMiddleware";
 import { upload } from "../middleware/uploadMiddleware";
+
 const router = express.Router();
 
-// (GET)
+// Отримання профілю
 router.get("/", authMiddleware, getProfile);
 
-// (PATCH)
+// Оновлення профілю
 router.patch(
   "/profile",
   authMiddleware,
-  upload.single("userAvatar"), // key for form-data
-  updateProfile
+  upload.single("userAvatar"),
+  updateProfile,
 );
 
-//(DELETE)
+// Зміна пароля
+router.patch("/change-password", authMiddleware, changePassword);
+
+// Видалення облікового запису
 router.delete("/", authMiddleware, deleteProfile);
 
 export default router;
